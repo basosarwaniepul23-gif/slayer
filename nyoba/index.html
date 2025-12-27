@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Mobile Legends By guzz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+        .quiz-box {
+            background: rgba(0,0,0,0.4);
+            width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #ff9800;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e68900;
+        }
+        #skor {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>🎮 Quiz Mobile Legends By guzz</h2>
+    <p id="pertanyaan">Pertanyaan</p>
+
+    <button onclick="jawab(0)" id="btn0"></button>
+    <button onclick="jawab(1)" id="btn1"></button>
+    <button onclick="jawab(2)" id="btn2"></button>
+    <button onclick="jawab(3)" id="btn3"></button>
+
+    <p id="skor"></p>
+</div>
+
+<script>
+    const quiz = [
+        {
+            tanya: "Siapa hero Marksman dengan senjata sniper?",
+            opsi: ["Layla", "Miya", "Bruno", "Clint"],
+            benar: 0
+        },
+        {
+            tanya: "Role apa yang biasanya berada di Gold Lane?",
+            opsi: ["Tank", "Marksman", "Support", "Fighter"],
+            benar: 1
+        },
+        {
+            tanya: "Siapa hero ninja dengan jurus bayangan?",
+            opsi: ["Hayabusa", "Saber", "Gusion", "Ling"],
+            benar: 0
+        },
+        {
+            tanya: "Apa nama monster besar terkuat di ML?",
+            opsi: ["Lord", "Turtle", "Golem", "Dragon"],
+            benar: 0
+        },
+        {
+            tanya: "Hero apa yang terkenal dengan hook-nya?",
+            opsi: ["Franco", "Tigreal", "Atlas", "Minotaur"],
+            benar: 0
+        },
+        {
+            tanya: "Role utama hero Estes adalah?",
+            opsi: ["Mage", "Support", "Tank", "Assassin"],
+            benar: 1
+        },
+        {
+            tanya: "Siapa hero Assassin dengan skill ulti 'Tempest of Blades'?",
+            opsi: ["Ling", "Lancelot", "Karina", "Hayabusa"],
+            benar: 0
+        },
+        {
+            tanya: "Apa fungsi utama Turtle?",
+            opsi: ["Buff Gold & EXP", "Menambah HP", "Teleport", "Respawn"],
+            benar: 0
+        },
+        {
+            tanya: "Hero mana yang bisa berubah menjadi bola?",
+            opsi: ["Johnson", "Akai", "Baxia", "Atlas"],
+            benar: 0
+        },
+        {
+            tanya: "Game Mobile Legends dikembangkan oleh?",
+            opsi: ["Moonton", "Tencent", "Garena", "Riot"],
+            benar: 0
+        }
+    ];
+
+    let index = 0;
+    let skor = 0;
+
+    function tampilSoal() {
+        document.getElementById("pertanyaan").innerHTML = quiz[index].tanya;
+        document.getElementById("btn0").innerHTML = quiz[index].opsi[0];
+        document.getElementById("btn1").innerHTML = quiz[index].opsi[1];
+        document.getElementById("btn2").innerHTML = quiz[index].opsi[2];
+        document.getElementById("btn3").innerHTML = quiz[index].opsi[3];
+        document.getElementById("skor").innerHTML = "Skor: " + skor;
+    }
+
+    function jawab(pilihan) {
+        if (pilihan === quiz[index].benar) {
+            skor++;
+        }
+
+        index++;
+
+        if (index < quiz.length) {
+            tampilSoal();
+        } else {
+            document.querySelector(".quiz-box").innerHTML =
+                "<h2>🎉 Quiz Selesai!</h2>" +
+                "<p>Skor kamu: " + skor + " / " + quiz.length + "</p>" +
+                "<button onclick='location.reload()'>Main Lagi</button>";
+        }
+    }
+
+    tampilSoal();
+</script>
+
+</body>
+</html>
